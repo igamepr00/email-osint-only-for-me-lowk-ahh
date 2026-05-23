@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Email OSINT</title>
+<link rel="stylesheet" href="/static/style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<div class="scanline"></div>
+<div class="grid-bg"></div>
+
+<header>
+  <div class="logo">
+    <span class="logo-bracket">[</span>
+    <span class="logo-text">EMAIL<span class="accent">OSINT</span></span>
+    <span class="logo-bracket">]</span>
+  </div>
+  <nav>
+    <a href="/" class="nav-link active">INVESTIGATE</a>
+    <a href="/settings" class="nav-link">SETTINGS</a>
+  </nav>
+</header>
+
+<main>
+  <section class="search-section">
+    <div class="search-wrapper">
+      <div class="search-label">TARGET EMAIL</div>
+      <div class="search-row">
+        <div class="input-wrap">
+          <span class="input-prefix">$</span>
+          <input type="email" id="email-input" placeholder="target@domain.com" autocomplete="off" spellcheck="false" />
+          <div class="input-cursor"></div>
+        </div>
+        <button id="investigate-btn" onclick="investigate()">
+          <span class="btn-text">INVESTIGATE</span>
+          <span class="btn-icon">▶</span>
+        </button>
+      </div>
+      <div id="status-line" class="status-line hidden"></div>
+    </div>
+  </section>
+
+  <section id="results-section" class="results-section hidden">
+    <div class="results-header">
+      <div class="results-title">
+        <span class="label">REPORT FOR</span>
+        <span id="result-email" class="email-display"></span>
+      </div>
+      <div id="risk-badge" class="risk-badge"></div>
+    </div>
+
+    <div class="risk-factors" id="risk-factors"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('summary')">SUMMARY</button>
+      <button class="tab-btn" onclick="switchTab('social')">SOCIAL <span class="tab-count" id="social-count">0</span></button>
+      <button class="tab-btn" onclick="switchTab('breaches')">BREACHES <span class="tab-count" id="breach-count">0</span></button>
+      <button class="tab-btn" onclick="switchTab('logs')">LOGS</button>
+      <button class="tab-btn" onclick="switchTab('graph')">GRAPH</button>
+    </div>
+
+    <div id="tab-content" class="tab-content">
+
+      <!-- SUMMARY -->
+      <div id="tab-summary" class="tab-pane active">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="stat-social">—</div>
+            <div class="stat-label">PLATFORMS FOUND</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-breaches">—</div>
+            <div class="stat-label">DATA BREACHES</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-stealer">—</div>
+            <div class="stat-label">INFOSTEALER LOGS</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-rep">—</div>
+            <div class="stat-label">REPUTATION</div>
+          </div>
+        </div>
+        <div id="summary-details" class="summary-details"></div>
+      </div>
+
+      <!-- SOCIAL -->
+      <div id="tab-social" class="tab-pane hidden">
+        <div id="social-list" class="card-list"></div>
+      </div>
+
+      <!-- BREACHES -->
+      <div id="tab-breaches" class="tab-pane hidden">
+        <div id="breach-list" class="card-list"></div>
+      </div>
+
+      <!-- LOGS -->
+      <div id="tab-logs" class="tab-pane hidden">
+        <div id="logs-content"></div>
+      </div>
+
+      <!-- GRAPH -->
+      <div id="tab-graph" class="tab-pane hidden">
+        <div id="graph-container">
+          <svg id="osint-graph"></svg>
+        </div>
+        <div class="graph-legend">
+          <span class="legend-item"><span class="dot dot-email"></span> Email</span>
+          <span class="legend-item"><span class="dot dot-social"></span> Social</span>
+          <span class="legend-item"><span class="dot dot-breach"></span> Breach</span>
+          <span class="legend-item"><span class="dot dot-stealer"></span> Stealer</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="export-bar">
+      <span class="export-label">EXPORT:</span>
+      <button onclick="exportJSON()" class="export-btn">JSON</button>
+      <button onclick="exportCSV()" class="export-btn">CSV</button>
+      <button onclick="exportPDF()" class="export-btn">PDF</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>FOR PERSONAL USE ONLY · USE RESPONSIBLY</span>
+</footer>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

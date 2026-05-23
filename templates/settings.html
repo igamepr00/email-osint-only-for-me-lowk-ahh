@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Email OSINT – Settings</title>
+<link rel="stylesheet" href="/static/style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="scanline"></div>
+<div class="grid-bg"></div>
+
+<header>
+  <div class="logo">
+    <span class="logo-bracket">[</span>
+    <span class="logo-text">EMAIL<span class="accent">OSINT</span></span>
+    <span class="logo-bracket">]</span>
+  </div>
+  <nav>
+    <a href="/" class="nav-link">INVESTIGATE</a>
+    <a href="/settings" class="nav-link active">SETTINGS</a>
+  </nav>
+</header>
+
+<main>
+  <section class="search-section">
+    <div class="search-wrapper settings-wrapper">
+      <div class="search-label">CONFIGURATION</div>
+      <p class="settings-info">API keys are stored <strong>only in your browser's localStorage</strong> — never sent to any server except the respective API endpoint.</p>
+
+      <div class="setting-group">
+        <label class="setting-label">HAVE I BEEN PWNED API KEY</label>
+        <div class="setting-desc">Required for breach checks. Get a free key at <a href="https://haveibeenpwned.com/API/Key" target="_blank" class="ext-link">haveibeenpwned.com/API/Key</a></div>
+        <div class="input-wrap" style="max-width:560px; margin-top:10px;">
+          <span class="input-prefix">$</span>
+          <input type="password" id="hibp-key" placeholder="your-hibp-api-key" autocomplete="off" spellcheck="false" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button onclick="saveSettings()" class="investigate-btn-sm">SAVE SETTINGS</button>
+        <button onclick="clearSettings()" class="clear-btn">CLEAR ALL</button>
+      </div>
+
+      <div id="settings-status" class="status-line hidden"></div>
+    </div>
+  </section>
+
+  <section class="services-section">
+    <div class="search-wrapper">
+      <div class="search-label">SERVICES STATUS</div>
+      <div class="service-grid">
+        <div class="service-card">
+          <div class="service-name">holehe</div>
+          <div class="service-status ok">✓ No key needed</div>
+          <div class="service-desc">Checks 120+ platforms for linked accounts</div>
+        </div>
+        <div class="service-card">
+          <div class="service-name">Have I Been Pwned</div>
+          <div class="service-status" id="hibp-status">⚠ Key required</div>
+          <div class="service-desc">Data breach database (~1 req/1.5s rate limit)</div>
+        </div>
+        <div class="service-card">
+          <div class="service-name">Hudson Rock</div>
+          <div class="service-status ok">✓ No key needed</div>
+          <div class="service-desc">Infostealer / malware log database</div>
+        </div>
+        <div class="service-card">
+          <div class="service-name">EmailRep.io</div>
+          <div class="service-status ok">✓ No key needed</div>
+          <div class="service-desc">Email reputation (~100 free/day)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>FOR PERSONAL USE ONLY · USE RESPONSIBLY</span>
+</footer>
+
+<script>
+  // Load saved settings
+  window.addEventListener('load', () => {
+    const hibp = localStorage.getItem('hibp_key') || '';
+    document.getElementById('hibp-key').value = hibp;
+    updateHibpStatus(!!hibp);
+  });
+
+  function updateHibpStatus(hasKey) {
+    const el = document.getElementById('hibp-status');
+    if (hasKey) {
+      el.textContent = '✓ Key configured';
+      el.className = 'service-status ok';
+    } else {
+      el.textContent = '⚠ Key required';
+      el.className = 'service-status warn';
+    }
+  }
+
+  function saveSettings() {
+    const hibp = document.getElementById('hibp-key').value.trim();
+    if (hibp) localStorage.setItem('hibp_key', hibp);
+    else localStorage.removeItem('hibp_key');
+    updateHibpStatus(!!hibp);
+    const s = document.getElementById('settings-status');
+    s.textContent = '> Settings saved to localStorage';
+    s.className = 'status-line ok';
+    setTimeout(() => s.className = 'status-line hidden', 3000);
+  }
+
+  function clearSettings() {
+    localStorage.removeItem('hibp_key');
+    document.getElementById('hibp-key').value = '';
+    updateHibpStatus(false);
+    const s = document.getElementById('settings-status');
+    s.textContent = '> All settings cleared';
+    s.className = 'status-line warn';
+    setTimeout(() => s.className = 'status-line hidden', 3000);
+  }
+</script>
+</body>
+</html>
