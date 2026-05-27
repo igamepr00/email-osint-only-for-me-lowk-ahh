@@ -57,13 +57,14 @@
 
     <div class="risk-factors" id="risk-factors"></div>
 
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('summary')">SUMMARY</button>
-      <button class="tab-btn" onclick="switchTab('social')">SOCIAL <span class="tab-count" id="social-count">0</span></button>
-      <button class="tab-btn" onclick="switchTab('breaches')">BREACHES <span class="tab-count" id="breach-count">0</span></button>
-      <button class="tab-btn" onclick="switchTab('logs')">LOGS</button>
-      <button class="tab-btn" onclick="switchTab('graph')">GRAPH</button>
-    </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('summary')">SUMMARY</button>
+    <button class="tab-btn" onclick="switchTab('social')">SOCIAL <span class="tab-count" id="social-count">0</span></button>
+    <button class="tab-btn" onclick="switchTab('breaches')">BREACHES <span class="tab-count" id="breach-count">0</span></button>
+    <button class="tab-btn" onclick="switchTab('logs')">LOGS</button>
+    <button class="tab-btn" onclick="switchTab('graph')">GRAPH</button>
+    <button class="tab-btn" onclick="switchTab('broad')">BROAD</button>
+  </div>
 
     <div id="tab-content" class="tab-content">
 
@@ -115,6 +116,21 @@
           <span class="legend-item"><span class="dot dot-social"></span> Social</span>
           <span class="legend-item"><span class="dot dot-breach"></span> Breach</span>
           <span class="legend-item"><span class="dot dot-stealer"></span> Stealer</span>
+        </div>
+      </div>
+    
+      <!-- BROAD SCAN (user-scanner) -->
+      <div id="tab-broad" class="tab-pane hidden">
+        <div class="broad-header">
+          <div class="broad-tabs">
+            <button class="broad-mode active" onclick="setBroadMode('email')">📧 EMAIL SCAN (100+ sites)</button>
+            <button class="broad-mode" onclick="setBroadMode('username')">👤 USERNAME SCAN (105+ platforms)</button>
+          </div>
+          <div class="broad-input-area">
+            <input type="text" id="broad-target" placeholder="example@domain.com or username" class="broad-input">
+            <button onclick="runBroadScan()" class="broad-btn">SCAN</button>
+          </div>
+          <div id="broad-results" class="card-list" style="margin-top: 20px;"></div>
         </div>
       </div>
 

@@ -9,16 +9,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 </head>
 <body>
-
 <div class="scanline"></div>
 <div class="grid-bg"></div>
 
 <header>
-  <div class="logo">
-    <span class="logo-bracket">[</span>
-    <span class="logo-text">EMAIL<span class="accent">OSINT</span></span>
-    <span class="logo-bracket">]</span>
-  </div>
+  <div class="logo"><span class="logo-bracket">[</span><span class="logo-text">EMAIL<span class="accent">OSINT</span></span><span class="logo-bracket">]</span></div>
   <nav>
     <a href="/" class="nav-link">INVESTIGATE</a>
     <a href="/settings" class="nav-link active">SETTINGS</a>
@@ -29,98 +24,187 @@
   <section class="search-section">
     <div class="search-wrapper settings-wrapper">
       <div class="search-label">CONFIGURATION</div>
-      <p class="settings-info">API keys are stored <strong>only in your browser's localStorage</strong> — never sent to any server except the respective API endpoint.</p>
+      <p class="settings-info">All keys stored <strong>only in your browser's localStorage</strong> — never sent to any server except the respective API endpoint directly from your machine.</p>
 
-      <div class="setting-group">
-        <label class="setting-label">HAVE I BEEN PWNED API KEY</label>
-        <div class="setting-desc">Required for breach checks. Get a free key at <a href="https://haveibeenpwned.com/API/Key" target="_blank" class="ext-link">haveibeenpwned.com/API/Key</a></div>
-        <div class="input-wrap" style="max-width:560px; margin-top:10px;">
-          <span class="input-prefix">$</span>
-          <input type="password" id="hibp-key" placeholder="your-hibp-api-key" autocomplete="off" spellcheck="false" />
+      <div class="settings-grid">
+
+        <div class="setting-group" style="border:1px solid #a78bfa44; padding:16px; background:rgba(167,139,250,.04);">
+          <label class="setting-label" style="color:#a78bfa">✦ GEMINI AI API KEY <span class="badge-free" style="background:#a78bfa22;color:#a78bfa;border-color:#a78bfa">FREE</span></label>
+          <div class="setting-desc">Powers the AI Analysis tab. Completely free via Google AI Studio — no credit card needed. <a href="https://aistudio.google.com/app/apikey" target="_blank" class="ext-link">Get free key ↗</a></div>
+          <div class="input-wrap" style="margin-top:8px">
+            <span class="input-prefix" style="color:#a78bfa">$</span>
+            <input type="password" id="gemini-key" placeholder="AIza..." autocomplete="off" spellcheck="false" />
+          </div>
         </div>
+
+        <div class="setting-group">
+          <label class="setting-label">HAVE I BEEN PWNED <span class="badge-free">FREE KEY</span></label>
+          <div class="setting-desc">Full breach data — names, dates, data types, descriptions, pwn counts. <a href="https://haveibeenpwned.com/API/Key" target="_blank" class="ext-link">Get free key ↗</a></div>
+          <div class="input-wrap" style="margin-top:8px">
+            <span class="input-prefix">$</span>
+            <input type="password" id="hibp-key" placeholder="hibp-api-key" autocomplete="off" spellcheck="false" />
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">LEAKCHECK.IO <span class="badge-free">FREE TIER</span></label>
+          <div class="setting-desc">Without key: source names only. With key: full leaked field details. <a href="https://leakcheck.io/register" target="_blank" class="ext-link">Register ↗</a></div>
+          <div class="input-wrap" style="margin-top:8px">
+            <span class="input-prefix">$</span>
+            <input type="password" id="leakcheck-key" placeholder="leakcheck-api-key (optional)" autocomplete="off" spellcheck="false" />
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">BREACHDIRECTORY <span class="badge-paid">RAPIDAPI FREE TIER</span></label>
+          <div class="setting-desc">50 free req/month via RapidAPI. Shows password hashes. <a href="https://rapidapi.com/rohan-patra/api/breachdirectory" target="_blank" class="ext-link">Get key ↗</a></div>
+          <div class="input-wrap" style="margin-top:8px">
+            <span class="input-prefix">$</span>
+            <input type="password" id="rapidapi-key" placeholder="x-rapidapi-key" autocomplete="off" spellcheck="false" />
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">DEHASHED <span class="badge-paid">$3/MONTH</span></label>
+          <div class="setting-desc">Richest data: usernames, IPs, phones, addresses, names. Requires email + API key. <a href="https://dehashed.com/" target="_blank" class="ext-link">Subscribe ↗</a></div>
+          <div class="input-wrap" style="margin-top:8px">
+            <span class="input-prefix">@</span>
+            <input type="email" id="dehashed-email" placeholder="your-dehashed-account@email.com" autocomplete="off" spellcheck="false" />
+          </div>
+          <div class="input-wrap" style="margin-top:6px">
+            <span class="input-prefix">$</span>
+            <input type="password" id="dehashed-key" placeholder="dehashed-api-key" autocomplete="off" spellcheck="false" />
+          </div>
+        </div>
+
       </div>
 
       <div class="btn-row">
-        <button onclick="saveSettings()" class="investigate-btn-sm">SAVE SETTINGS</button>
+        <button onclick="saveSettings()" class="investigate-btn-sm">SAVE ALL SETTINGS</button>
         <button onclick="clearSettings()" class="clear-btn">CLEAR ALL</button>
       </div>
-
       <div id="settings-status" class="status-line hidden"></div>
     </div>
   </section>
 
   <section class="services-section">
     <div class="search-wrapper">
-      <div class="search-label">SERVICES STATUS</div>
+      <div class="search-label">BREACH SOURCES STATUS</div>
       <div class="service-grid">
-        <div class="service-card">
-          <div class="service-name">holehe</div>
-          <div class="service-status ok">✓ No key needed</div>
-          <div class="service-desc">Checks 120+ platforms for linked accounts</div>
+
+        <div class="service-card" style="border-color:#a78bfa44">
+          <div class="service-name" style="color:#a78bfa">✦ Gemini AI</div>
+          <div id="gemini-status" class="service-status warn">⚠ Key required</div>
+          <div class="service-desc">AI intelligence reports, risk analysis, footprint summary</div>
         </div>
+          <div class="service-status ok">✓ No key needed</div>
+          <div class="service-desc">120+ platforms social account check</div>
+        </div>
+
         <div class="service-card">
           <div class="service-name">Have I Been Pwned</div>
-          <div class="service-status" id="hibp-status">⚠ Key required</div>
-          <div class="service-desc">Data breach database (~1 req/1.5s rate limit)</div>
+          <div id="hibp-status" class="service-status warn">⚠ Key required</div>
+          <div class="service-desc">Gold standard. Full breach metadata, descriptions, data classes</div>
         </div>
+
+        <div class="service-card">
+          <div class="service-name">LeakCheck.io</div>
+          <div id="lc-status" class="service-status ok">✓ Works without key</div>
+          <div class="service-desc">Source names free; full fields with key</div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-name">Proxynova / COMB</div>
+          <div class="service-status ok">✓ No key needed</div>
+          <div class="service-desc">3.2B COMB compilation check, free</div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-name">BreachDirectory</div>
+          <div id="bd-status" class="service-status warn">⚠ RapidAPI key needed</div>
+          <div class="service-desc">Password hash exposure, 50 free/month</div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-name">DeHashed</div>
+          <div id="dh-status" class="service-status warn">⚠ Subscription needed</div>
+          <div class="service-desc">Richest dataset: IPs, phones, addresses, usernames</div>
+        </div>
+
         <div class="service-card">
           <div class="service-name">Hudson Rock</div>
           <div class="service-status ok">✓ No key needed</div>
           <div class="service-desc">Infostealer / malware log database</div>
         </div>
+
         <div class="service-card">
           <div class="service-name">EmailRep.io</div>
           <div class="service-status ok">✓ No key needed</div>
-          <div class="service-desc">Email reputation (~100 free/day)</div>
+          <div class="service-desc">Email reputation ~100 free/day</div>
         </div>
+
       </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <span>FOR PERSONAL USE ONLY · USE RESPONSIBLY</span>
-</footer>
+<footer><span>FOR PERSONAL USE ONLY · USE RESPONSIBLY</span></footer>
 
 <script>
-  // Load saved settings
-  window.addEventListener('load', () => {
-    const hibp = localStorage.getItem('hibp_key') || '';
-    document.getElementById('hibp-key').value = hibp;
-    updateHibpStatus(!!hibp);
-  });
+window.addEventListener('load', () => {
+  document.getElementById('gemini-key').value     = localStorage.getItem('gemini_key') || '';
+  document.getElementById('hibp-key').value       = localStorage.getItem('hibp_key') || '';
+  document.getElementById('leakcheck-key').value  = localStorage.getItem('leakcheck_key') || '';
+  document.getElementById('rapidapi-key').value   = localStorage.getItem('rapidapi_key') || '';
+  document.getElementById('dehashed-email').value = localStorage.getItem('dehashed_email') || '';
+  document.getElementById('dehashed-key').value   = localStorage.getItem('dehashed_key') || '';
+  refreshStatuses();
+});
 
-  function updateHibpStatus(hasKey) {
-    const el = document.getElementById('hibp-status');
-    if (hasKey) {
-      el.textContent = '✓ Key configured';
-      el.className = 'service-status ok';
-    } else {
-      el.textContent = '⚠ Key required';
-      el.className = 'service-status warn';
-    }
-  }
+function refreshStatuses() {
+  setStatus('gemini-status', !!localStorage.getItem('gemini_key'),  '✓ Key configured', '⚠ Key required');
+  setStatus('hibp-status',   !!localStorage.getItem('hibp_key'),    '✓ Key configured', '⚠ Key required');
+  setStatus('lc-status',    !!localStorage.getItem('leakcheck_key'),'✓ Full key set',   '✓ Works without key', true);
+  setStatus('bd-status',    !!localStorage.getItem('rapidapi_key'), '✓ Key configured', '⚠ RapidAPI key needed');
+  setStatus('dh-status',    !!(localStorage.getItem('dehashed_email') && localStorage.getItem('dehashed_key')), '✓ Credentials set', '⚠ Subscription needed');
+}
 
-  function saveSettings() {
-    const hibp = document.getElementById('hibp-key').value.trim();
-    if (hibp) localStorage.setItem('hibp_key', hibp);
-    else localStorage.removeItem('hibp_key');
-    updateHibpStatus(!!hibp);
-    const s = document.getElementById('settings-status');
-    s.textContent = '> Settings saved to localStorage';
-    s.className = 'status-line ok';
-    setTimeout(() => s.className = 'status-line hidden', 3000);
+function setStatus(id, ok, okText, warnText, alwaysOk = false) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (ok || alwaysOk) {
+    el.textContent = ok ? okText : warnText;
+    el.className = 'service-status ok';
+  } else {
+    el.textContent = warnText;
+    el.className = 'service-status warn';
   }
+}
 
-  function clearSettings() {
-    localStorage.removeItem('hibp_key');
-    document.getElementById('hibp-key').value = '';
-    updateHibpStatus(false);
-    const s = document.getElementById('settings-status');
-    s.textContent = '> All settings cleared';
-    s.className = 'status-line warn';
-    setTimeout(() => s.className = 'status-line hidden', 3000);
-  }
+function saveSettings() {
+  const save = (key, val) => val ? localStorage.setItem(key, val) : localStorage.removeItem(key);
+  save('gemini_key',      document.getElementById('gemini-key').value.trim());
+  save('hibp_key',        document.getElementById('hibp-key').value.trim());
+  save('leakcheck_key',   document.getElementById('leakcheck-key').value.trim());
+  save('rapidapi_key',    document.getElementById('rapidapi-key').value.trim());
+  save('dehashed_email',  document.getElementById('dehashed-email').value.trim());
+  save('dehashed_key',    document.getElementById('dehashed-key').value.trim());
+  refreshStatuses();
+  const s = document.getElementById('settings-status');
+  s.textContent = '> Settings saved to localStorage';
+  s.className = 'status-line ok';
+  setTimeout(() => s.className = 'status-line hidden', 3000);
+}
+
+function clearSettings() {
+  ['gemini_key','hibp_key','leakcheck_key','rapidapi_key','dehashed_email','dehashed_key'].forEach(k => localStorage.removeItem(k));
+  ['gemini-key','hibp-key','leakcheck-key','rapidapi-key','dehashed-email','dehashed-key'].forEach(id => document.getElementById(id).value = '');
+  refreshStatuses();
+  const s = document.getElementById('settings-status');
+  s.textContent = '> All settings cleared';
+  s.className = 'status-line warn';
+  setTimeout(() => s.className = 'status-line hidden', 3000);
+}
 </script>
 </body>
 </html>
